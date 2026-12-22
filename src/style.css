@@ -1,0 +1,99 @@
+.cg{width:100%;aspect-ratio:1;touch-action:none;border-radius:16px;box-shadow:0 14px 34px -12px #0b122055}
+.cg cg-board{border-radius:16px;background:conic-gradient(var(--d) 25%,var(--l) 0 50%,var(--d) 0 75%,var(--l) 0) 0 0/25% 25%}
+input[type=range],select{width:100%}
+select{font:inherit;padding:12px;border:0;border-radius:999px;background:var(--sf);color:var(--tx);margin-top:14px}
+.li:disabled{opacity:.45}
+.center{text-align:center}
+.cg square.bad{background:#e5484dcc}
+.cg square.good{background:#2f9e5fcc}
+.panel.bad{background:#c93338;color:#fff}
+.panel.good{background:#1f7a47;color:#fff}
+.btn.main{background:var(--ac);color:var(--on)}
+.table{max-height:220px;overflow:auto;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:7px 4px;width:44%}th{width:12%;opacity:.6;font-weight:400}
+.field{width:100%;box-sizing:border-box;font:inherit;text-align:center}
+textarea.field{text-align:left;padding:12px;border:0;border-radius:14px;background:var(--sf);color:var(--tx)}
+progress{width:100%;margin:12px 0}
+.cta:disabled{opacity:.45}
+.left .board,.left .cg{max-width:min(100%,calc(100dvh - 270px));margin:auto}
+.side .seg{margin-bottom:8px}
+.mvb{padding:5px 10px;border-radius:8px;background:none}.mvb.on{background:var(--tx);color:var(--bg)}
+@media(min-width:900px){
+  main[data-s=game],main[data-s=review],main[data-s=opening],main[data-s=friend],main[data-s=endgame]{max-width:1120px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+  .side{max-height:calc(100dvh - 130px);overflow:auto}
+  .side>.panel:first-child{margin-top:0}
+}
+.bx{position:relative;width:100%}
+.left .cg{max-width:100%}
+.left .bw{max-width:calc(100dvh - 250px);margin:auto}
+.bw{display:flex;gap:8px}.bw>.ev-v{display:flex}.bw>div:last-child{flex:1;min-width:0}
+.pin{position:absolute;transform:translate(-65%,-35%);z-index:5;width:7%;height:auto;aspect-ratio:1;box-shadow:0 2px 6px #0007;pointer-events:none}
+.rvg{height:70px;border-radius:12px}
+.dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 12px system-ui;color:#fff;flex:none;vertical-align:middle;line-height:1}
+.dot svg{width:68%;height:68%}
+.pin{position:absolute;transform:translate(-70%,-30%);z-index:5;width:7.5%;height:auto;aspect-ratio:1;box-shadow:0 2px 6px #0008;pointer-events:none;font-size:clamp(8px,1.5vw,14px)}
+.mvl,.mvl-i{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mvl .no{opacity:.55;padding:0 2px}
+.mvl button{display:inline-flex;gap:4px;align-items:center;padding:4px 8px;border-radius:8px;background:none;color:var(--tx)}
+.mvl button.on{background:var(--tx);color:var(--bg)}
+.nav4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.nav4 button{display:grid;place-items:center;padding:12px}
+.rvs{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;margin:10px 0}
+.left>.bx{max-width:calc(100dvh - 300px);margin:8px auto}
+@media(min-width:900px){main:has(.split){max-width:1120px}}
+
+/* ===== Ulasan: riwayat permainan dengan foto profil ===== */
+.sr{display:flex;gap:8px}.sr .field{flex:1;min-width:0;text-align:left}.sr .btn{flex:none;padding:0 18px}
+.gc{display:flex;gap:12px;align-items:center;width:100%;padding:13px 0;text-align:left}
+.gc+.gc{border-top:1px solid var(--line)}
+.gtc{width:46px;flex:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2;text-align:center}
+.gtc svg{width:22px;height:22px;color:#188a52}.gtc.blitz svg{color:#d9a400}.gtc.bullet svg{color:#e08a00}.gtc.daily svg{color:var(--ac)}
+.gmid{flex:1;min-width:0}
+.gp{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.25}.gp+.gp{margin-top:6px}
+.gp b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp .mut{flex:none}
+.pav{position:relative;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:13px;font-weight:600;overflow:hidden;flex:none}
+.pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--soft)}
+.sqc{width:10px;height:10px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--mut)}.sqc.w{background:#fff}.sqc.b{background:#2b2f38}
+.gmeta{margin-top:7px;font-size:12px;color:var(--mut)}
+.gres{display:flex;flex-direction:column;gap:6px;flex:none;align-self:flex-start}
+.gres>div{display:flex;align-items:center;gap:7px;height:32px;font-weight:600;font-variant-numeric:tabular-nums}.gres .sc{min-width:14px;text-align:right}
+.rb{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;line-height:1;flex:none;font-style:normal}
+.rb.ok{background:#188a52}.rb.bad{background:#e5484d}.rb.dr{background:#8a93a3}.rb.hid{visibility:hidden}
+.sk{border-radius:10px;background:var(--line);animation:bl 1.2s infinite both}
+@keyframes bl{50%{opacity:.45}}
+
+/* ===== Analisis bergaya Chess.com ===== */
+.left{--bs:max(260px,calc(100dvh - 330px))}
+.left>.pl,.left>.bw,.left>.nav4{width:100%;max-width:var(--bs);margin-left:auto;margin-right:auto}
+.left>.pl{padding-left:20px} /* sejajar dengan papan (lebar bar evaluasi + celah) */
+.nav4.ns{display:none}
+@media(min-width:900px){
+  .left{--bs:max(300px,calc(100dvh - 215px))} /* papan memenuhi tinggi layar */
+  .side:has(.mt){display:flex;flex-direction:column}
+  .side .mt{flex:1 1 140px;min-height:140px;max-height:none}
+  .nav4.nl{display:none}.nav4.ns{display:grid}
+}
+.pl2{padding:8px 2px}.pl2 .pav{width:38px;height:38px;border-radius:12px;font-size:15px}.pl2 b{font-weight:600}.pl2 .cp{height:15px;line-height:15px}
+.sg{display:grid;grid-template-columns:1fr 56px 28px 56px;align-items:center;gap:0 4px;padding:6px 0}
+.sg>span:first-child{font-weight:600;color:var(--mut);font-size:13px}
+.sgp{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.sgp small{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--mut);margin-left:-8px;margin-right:-8px}
+.acc{grid-column:2;text-align:center;border-radius:8px;padding:6px 0;font-size:16px;font-variant-numeric:tabular-nums}
+.acc.w{background:#fff;color:#121722;box-shadow:inset 0 0 0 1px var(--line)}.acc.b{background:#2b2f38;color:#fff}
+.sg.row b{text-align:center;font-size:16px;font-variant-numeric:tabular-nums}.sg.row b.z{color:var(--mut);font-weight:400;opacity:.6}
+.sg.row .dot{justify-self:center}
+.sum hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.coach{margin-top:14px}.cbub{background:var(--sf);border-radius:20px;padding:14px 16px;font-size:15px}
+.cbub .ev{float:right;background:var(--bg);border-radius:8px;padding:2px 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.cbub p{margin:8px 0 0}.cbub>b{display:inline-flex;align-items:center;gap:6px}
+.side>.row{margin-top:10px}
+.mt{padding:6px 8px;max-height:240px}
+.mr{display:grid;grid-template-columns:34px 1fr 1fr;align-items:center}
+.mr .no{opacity:.55;padding-left:4px}
+.mr button{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;text-align:left;color:var(--tx);font-weight:500}
+.mr button.on{background:var(--tx);color:var(--bg)}
+.mr .dot{width:18px;height:18px;font-size:10px}
+.side>.row{flex-wrap:wrap}.side>.row>.btn{flex:1 1 auto;white-space:nowrap;padding:11px 12px}
+/* layar analisis: area konten ikut lebar layar supaya papan bisa sebesar tinggi layar */
+@media(min-width:900px){main:has(.bw){max-width:min(1600px,100%)}}
