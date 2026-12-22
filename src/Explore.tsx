@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Chess, Move } from "chess.js";
 import type { Key } from "@lichess-org/chessground/types";
@@ -10,6 +10,12 @@ import { loadBook, START } from "./book";
 import { toText, toPng, toPgn, download } from "./share";
 import type { Report } from "./share";
 import { Head, Icon, Badge, Avatar, cap } from "./ui";
+
+// sisakan 1 inti untuk tampilan; maksimal 4 supaya memori HP tidak habis
+const WORKERS = Math.max(
+  1,
+  Math.min(4, (navigator.hardwareConcurrency || 2) - 1),
+);
 import { AV } from "./players";
 import type { Player } from "./players";
 
@@ -76,15 +82,41 @@ export default function Explore({
     ...game.map((m) => m.after),
     ...line.map((m) => m.after),
   ];
-  const need = queue.find((f) => f && !cache[f] && !new Chess(f).isGameOver());
+  // beberapa engine sekaligus; tiap posisi tetap dapat worker baru, jadi hasilnya sama
+  const need = [
+    ...new Set(
+      queue.filter(
+        (f): f is string => !!f && !cache[f] && !new Chess(f).isGameOver(),
+      ),
+    ),
+  ].slice(0, WORKERS);
+  const running = useRef(new Map<string, () => void>());
   useEffect(() => {
-    if (!need) return;
-    const a = analyse(need, REVIEW_DEPTH);
-    a.result
-      .then((r) => setCache((c) => ({ ...c, [need]: r.lines.filter(Boolean) })))
-      .catch(() => {});
-    return a.stop;
-  }, [need]);
+    const run = running.current;
+    for (const [f, stop] of run)
+      if (!need.includes(f)) {
+        stop();
+        run.delete(f);
+      }
+    for (const f of need) {
+      if (run.has(f)) continue;
+      const a = analyse(f, REVIEW_DEPTH);
+      run.set(f, a.stop);
+      a.result
+        .then((r) => {
+          run.delete(f);
+          setCache((c) => ({ ...c, [f]: r.lines.filter(Boolean) }));
+        })
+        .catch(() => {});
+    }
+  }, [need.join("|")]);
+  useEffect(
+    () => () => {
+      running.current.forEach((stop) => stop());
+      running.current.clear();
+    },
+    [],
+  );
   const topMove = cache[fen]?.[0]?.move;
   useEffect(() => {
     if (!bot || mine || !topMove || ply !== line.length || g.isGameOver())
